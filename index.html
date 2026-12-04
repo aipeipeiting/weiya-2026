@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>仕新 2026 尾牙抽獎</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: year-end party game show, loud and joyful, readable on a projector
+   IDEA: the host avatar on a neon stage beside a prize wheel, coins raining
+   PICTURE: big host figure + big name wheel side by side on a glowing floor
+   COLOUR and TYPE: stage navy, neon cyan/magenta arches, gold; wheel red/yellow/blue/green; Noto Sans TC 900
+   LAYOUT: title bar, stage row (host | wheel | prize panel), stacks under 1000px and 600px */
+:root{color-scheme:dark;--bg:#070d24;--panel:#0e1840;--ink:#f3f6ff;--mute:#a3b3dc;--cyan:#41e2ff;--pink:#ff3d8b;--gold:#f6c343;--line:rgba(120,160,255,.25)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.5 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(900px 500px at 50% -10%,#24408f 0%,transparent 65%),radial-gradient(700px 500px at 100% 60%,#3d0f45 0%,transparent 60%),radial-gradient(700px 500px at 0% 60%,#0f2f5c 0%,transparent 60%),var(--bg);min-height:100vh;position:relative}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:700}
+button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+/* stage decor */
+.decor{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.arch{position:absolute;bottom:18%;border:3px solid var(--cyan);border-bottom:0;border-radius:60px 60px 0 0;box-shadow:0 0 18px var(--cyan),inset 0 0 18px rgba(65,226,255,.5);opacity:.55}
+.a1{left:3%;width:22%;height:62%}.a2{right:3%;width:22%;height:62%}.a3{left:28%;width:44%;height:48%;opacity:.3}
+.banner{position:absolute;top:30%;width:9%;height:16%;background:linear-gradient(180deg,#ff3d8b,#a01458);border-radius:6px;opacity:.35;box-shadow:0 0 30px #ff3d8b}
+.b1{left:0}.b2{right:0}
+.floor{position:absolute;left:-10%;right:-10%;bottom:0;height:30%;background:radial-gradient(ellipse at 50% 0%,rgba(65,226,255,.22),transparent 60%),linear-gradient(180deg,#0b1636,#050a1c)}
+#rain{position:absolute;inset:0;width:100%;height:100%}
+/* layout */
+.top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:clamp(16px,2.5vw,28px) max(3vw,16px) 0;max-width:1440px;margin:0 auto}
+h1{margin:0;font-size:clamp(30px,4.6vw,52px);line-height:1.05;font-weight:900;text-wrap:balance;background:linear-gradient(180deg,#fff7d9,var(--gold) 55%,#d4900f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5e3300) drop-shadow(0 0 18px rgba(246,195,67,.35))}
+.tools{display:flex;gap:8px}
+.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.ghost:hover{background:rgba(255,255,255,.15)}
+.stage{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:clamp(12px,2vw,24px) max(3vw,16px) 28px;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.35fr) minmax(0,.95fr);gap:clamp(12px,2vw,32px);align-items:center}
+.host{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;align-self:end}
+.host img{width:100%;max-width:300px;height:auto;filter:drop-shadow(0 20px 24px rgba(0,0,0,.55));animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.host::after{content:"";position:absolute;bottom:-6px;left:15%;right:15%;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(65,226,255,.55),transparent 70%)}
+.bubble{position:relative;z-index:3;margin-bottom:14px;width:max-content;max-width:100%;background:#fff;color:#1a1f3a;font-weight:900;border-radius:16px;padding:8px 14px;font-size:clamp(14px,1.4vw,18px);box-shadow:0 6px 18px rgba(0,0,0,.35);text-align:center}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-8px;width:16px;height:16px;background:#fff;transform:translateX(-50%) rotate(45deg)}
+.wheelbox{position:relative;aspect-ratio:1;width:100%;max-width:640px;margin:0 auto}
+.wheelbox canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 22px 40px rgba(0,0,0,.6)) drop-shadow(0 0 28px rgba(65,226,255,.35))}
+.pointer{position:absolute;left:50%;top:-3%;width:9%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.hub{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;padding:0;z-index:2;background:radial-gradient(circle at 35% 30%,#fff4c8,var(--gold) 45%,#a8700c);border:4px solid #fff;color:#5a2d00;font-size:clamp(18px,3vw,34px);font-weight:900;box-shadow:0 0 0 6px rgba(246,195,67,.35),0 8px 20px rgba(0,0,0,.5);transition:transform .15s}
+.hub:not(:disabled):hover{transform:translate(-50%,-50%) scale(1.06)}
+.panel{display:grid;gap:14px}
+.card{background:linear-gradient(180deg,rgba(20,34,84,.85),rgba(10,18,50,.85));border:1px solid var(--line);border-radius:18px;padding:16px;backdrop-filter:blur(4px)}
+.now{text-align:center}
+.now small{display:block;color:var(--mute);font-size:14px}
+.now .pn{font-size:clamp(34px,4vw,48px);font-weight:900;line-height:1.1;color:var(--gold);text-shadow:0 0 18px rgba(246,195,67,.45)}
+.now .meta{color:var(--mute);font-size:15px;margin:4px 0 12px}
+.now .meta b{color:var(--ink)}
+.go{width:100%;min-height:60px;font-size:22px;font-weight:900;background:linear-gradient(180deg,#ff6aa8,var(--pink) 60%,#c0145c);color:#fff;box-shadow:0 6px 0 #7d0b3b,0 0 24px rgba(255,61,139,.45)}
+.go:not(:disabled):active{transform:translateY(3px);box-shadow:0 3px 0 #7d0b3b}
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ladder li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid transparent}
+.ladder li.cur{border-color:var(--gold);background:rgba(246,195,67,.1)}
+.ladder li.done{opacity:.75}
+.tag{font-weight:900;font-size:17px;white-space:nowrap}
+.ladder li.cur .tag{color:var(--gold)}
+.cnt{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+.who{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.who span{background:#1b2c66;border-radius:999px;padding:2px 10px;font-weight:700;font-size:15px}
+.who em{font-style:normal;color:var(--mute);font-size:13px}
+.note{position:relative;z-index:1;text-align:center;color:var(--mute);font-size:14px;margin:0 0 18px;padding:0 16px;min-height:1.6em}.note.err{color:#ffb3c7;font-weight:700}
+/* modal */
+.modal{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(3,6,20,.7);backdrop-filter:blur(4px);padding:16px}
+.modal.on{display:grid}
+.mbox{position:relative;width:min(600px,100%);text-align:center;background:radial-gradient(circle at 50% 0%,#2c4295,#0d173a 70%);border:2px solid var(--gold);border-radius:28px;padding:30px 22px 26px;box-shadow:0 0 70px rgba(246,195,67,.4);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.mbox img{height:120px;width:auto;margin-top:-90px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
+.mprize{color:var(--cyan);font-weight:900;font-size:22px;margin:6px 0 0}
+.mname{font-size:clamp(48px,11vw,88px);font-weight:900;line-height:1.1;margin:4px 0 20px;color:#fff;text-shadow:0 0 26px rgba(246,195,67,.85),0 4px 0 #6b3d00;overflow-wrap:anywhere}
+.ok{background:var(--gold);color:#4a2500;font-size:20px;padding:0 34px;min-height:52px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.amt{font-size:clamp(20px,2.2vw,28px);font-weight:900;color:#fff;margin-top:2px}.amt:empty{display:none}
+.tag small{font-size:14px;font-weight:700;color:var(--mute);margin-left:4px}
+.mamt{font-size:clamp(24px,5vw,34px);font-weight:900;color:var(--gold);margin:0 0 14px}.mamt:empty{display:none}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+@media(prefers-reduced-motion:reduce){.host img,.mbox{animation:none}}
+@media(max-width:1000px){.stage{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}.panel{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr)}.host{order:-1}.host img{max-width:150px}.panel{grid-template-columns:minmax(0,1fr)}.a3,.banner{display:none}}
+</style>
+</head>
+<body>
+<div class="decor" aria-hidden="true">
+  <div class="floor"></div><div class="arch a1"></div><div class="arch a2"></div><div class="arch a3"></div>
+  <div class="banner b1"></div><div class="banner b2"></div><canvas id="rain"></canvas>
+</div>
+
+<header class="top">
+  <h1 id="title">仕新 2026 尾牙抽獎</h1>
+  <div class="tools">
+    <button class="ghost" id="reload" type="button">重新讀取</button>
+    <button class="ghost" id="sound" type="button">音效：開</button>
+    <button class="ghost" id="fs" type="button">全螢幕</button>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="host">
+    <div class="bubble" id="say">大家準備好了嗎？</div>
+    <img src="host.png" alt="主持人">
+  </div>
+
+  <div class="wheelbox" id="wb">
+    <svg class="pointer" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 78 4 22a28 28 0 1 1 52 0Z" fill="#f6c343" stroke="#fff" stroke-width="4"/><circle cx="30" cy="26" r="9" fill="#a8700c"/></svg>
+    <canvas id="wheel" aria-label="抽獎轉盤"></canvas>
+    <button class="hub" id="hub" type="button" aria-label="開始抽獎">抽！</button>
+  </div>
+
+  <aside class="panel">
+    <section class="card now">
+      <small>現在抽</small>
+      <div class="pn" id="pn">三獎</div>
+      <div class="amt" id="amt"></div>
+      <div class="meta" id="meta"></div>
+      <button class="go" id="go" type="button">開始抽獎</button>
+    </section>
+    <section class="card">
+      <ul class="ladder" id="ladder"></ul>
+    </section>
+  </aside>
+</main>
+<p class="note" id="status">讀取 Google Sheets 中…</p>
+
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="mbox">
+    <img src="host.png" alt="">
+    <p class="mprize" id="mPrize"></p>
+    <p class="mamt" id="mAmt"></p>
+    <div class="mname" id="mName"></div>
+    <button class="ok" id="mOk" type="button">恭喜！下一位</button>
+  </div>
+</div>
+<canvas id="fx"></canvas>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ============================================================
+   ★ 把 Apps Script「網頁應用程式」的網址貼在下面的引號裡 ★
+   ============================================================ */
+const API_URL='https://script.google.com/macros/s/AKfycbw64eyhyfeRpgPKtR04gYR8hh0x29HfCuWbvrPo1KeYLkVXTy3hIFZlXAFTfJIPEUheXg/exec';
+
+/* 沒有設定網址時，用這份範例資料（方便先看畫面） */
+const SAMPLE={title:'仕新 2026 尾牙抽獎',people:[['王小明',1],['林怡君',1],['陳志豪',2],['張雅婷',2],['李承恩',3],['黃柏翰',3],['吳佩珊',3],['劉家豪',4],['蔡宜蓁',4],['楊冠宇',4]].map(([n,g])=>({n,g})),showAmount:true,prizes:[{n:'三獎',g:4,c:2,a:3000},{n:'二獎',g:3,c:2,a:6000},{n:'一獎',g:2,c:1,a:10000},{n:'特獎',g:1,c:1,a:20000}],winners:[]};
+let SHOWAMT=true;
+const money=a=>SHOWAMT&&a>0?`NT$ ${Number(a).toLocaleString('en-US')}`:'';
+let PEOPLE=[],PRIZES=[],winners=[];let sound=true,rot=0,spinning=false,loaded=false;
+const remaining=()=>PEOPLE.filter(p=>!winners.some(w=>w.n===p.n));
+const won=p=>winners.filter(w=>w.p===p.n);
+const curIdx=()=>PRIZES.findIndex(p=>won(p).length<p.c&&remaining().some(x=>x.g===p.g));
+
+const COLS=['#e2463f','#f4c430','#2f5fd0','#2e9d58'],TXT={'#f4c430':'#4a2a00'};
+const cv=$('wheel'),ctx=cv.getContext('2d');let P=[];
+function draw(){
+  const W=$('wb').clientWidth,dpr=devicePixelRatio||1;
+  if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(W*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,W);
+  const c=W/2,R=W/2-W*.045,n=P.length;
+  ctx.beginPath();ctx.arc(c,c,R+W*.034,0,Math.PI*2);ctx.fillStyle='#131a30';ctx.fill();ctx.lineWidth=W*.008;ctx.strokeStyle='#d6ecff';ctx.stroke();
+  if(!n){ctx.beginPath();ctx.arc(c,c,R,0,Math.PI*2);ctx.fillStyle='#24305a';ctx.fill();return}
+  const seg=Math.PI*2/n,cols=(n%4===1&&n>1)?COLS.slice(0,3):COLS;
+  for(let i=0;i<n;i++){
+    const a0=-Math.PI/2+rot+i*seg,col=n===1?COLS[0]:cols[i%cols.length];
+    ctx.beginPath();ctx.moveTo(c,c);ctx.arc(c,c,R,a0,a0+seg);ctx.closePath();ctx.fillStyle=col;ctx.fill();
+    ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,.7)';ctx.stroke();
+    ctx.save();ctx.translate(c,c);const mid=a0+seg/2,left=Math.cos(mid)<-.01;ctx.rotate(left?mid+Math.PI:mid);
+    const fs=Math.max(12,Math.min(R*.12,R*.7*Math.sin(Math.min(seg,1.4)/2)*1.1));
+    ctx.font=`900 ${fs}px "Noto Sans TC",sans-serif`;ctx.textAlign=left?'left':'right';ctx.textBaseline='middle';
+    ctx.fillStyle=TXT[col]||'#fff';ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=3;
+    ctx.fillText(P[i].n,left?-R*.9:R*.9,0);ctx.restore();
+  }
+  for(let i=0;i<24;i++){const a=i/24*Math.PI*2+rot*.0;ctx.beginPath();ctx.arc(c+Math.cos(a)*(R+W*.017),c+Math.sin(a)*(R+W*.017),W*.008,0,Math.PI*2);ctx.fillStyle=i%2?'#f6c343':'#fff';ctx.fill()}
+}
+const ro=new ResizeObserver(draw);ro.observe($('wb'));
+
+let AC=null;
+function beep(f,d=.03,v=.07){if(!sound||!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
+function tone(f,t,d,v,type='square'){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05);return o}
+function fanfare(){
+  if(!sound||!AC)return;const t=AC.currentTime+.05;
+  /* 登登登～登登～噹！ */
+  const mel=[[523,0,.14],[523,.15,.14],[523,.3,.14],[659,.45,.35],[587,.82,.14],[659,.97,.14],[784,1.12,.9]];
+  mel.forEach(([f,o,d])=>{tone(f,t+o,d+.08,.09);tone(f*2,t+o,d,.03,'triangle')});
+  /* 最後一聲和弦 + 顫音 */
+  [523,659,784,1047].forEach(f=>{const o=tone(f,t+1.12,1.6,.05,'sawtooth');const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=6;lg.gain.value=f*.012;l.connect(lg).connect(o.frequency);l.start(t+1.12);l.stop(t+2.8)});
+  /* 金幣叮叮叮 */
+  for(let i=0;i<18;i++)tone(1800+Math.random()*2400,t+.3+i*.09+Math.random()*.05,.18,.035,'sine');
+  /* 掌聲歡呼 */
+  const len=3.2,buf=AC.createBuffer(1,AC.sampleRate*len,AC.sampleRate),d=buf.getChannelData(0);
+  let clap=0;for(let i=0;i<d.length;i++){if(Math.random()<.004)clap=1;clap*=.996;d[i]=(Math.random()*2-1)*(.25+clap*.75)}
+  const src=AC.createBufferSource(),bp=AC.createBiquadFilter(),g=AC.createGain();src.buffer=buf;bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.6;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.6);g.gain.setValueAtTime(.16,t+2.2);g.gain.linearRampToValueAtTime(0,t+len);
+  src.connect(bp).connect(g).connect(AC.destination);src.start(t);
+}
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function spin(){
+  const i=curIdx();if(spinning||i<0||!loaded)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
+  const pr=PRIZES[i],elig=P.map((p,j)=>p.g===pr.g?j:-1).filter(j=>j>=0);
+  const k=elig[rnd(elig.length)],n=P.length,seg=Math.PI*2/n,T=Math.PI*2;
+  const target=-(k+.5)*seg+(Math.random()-.5)*seg*.6,delta=((target-rot)%T+T)%T;
+  const from=rot,to=rot+(reduce?0:T*7)+delta,dur=reduce?600:6500,t0=performance.now();
+  spinning=true;ui();$('say').textContent='轉啊轉～是誰呢？';
+  let last=-1;
+  (function f(now){
+    const x=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-x,4);rot=from+(to-from)*e;draw();
+    const s=Math.floor((((-rot)%T)+T)%T/seg);if(s!==last){last=s;beep(650+rnd(250))}
+    if(x<1)requestAnimationFrame(f);else{rot=to%T;show(P[k],pr)}
+  })(t0);
+}
+let pending=null;
+function show(person,pr){
+  pending={n:person.n,p:pr.n};winners.push(pending);queue.push(pending);flush();
+  $('mPrize').textContent=`🎉 ${pr.n} 得主`;$('mAmt').textContent=money(pr.a);$('mName').textContent=person.n;
+  $('modal').classList.add('on');$('mOk').focus();fanfare();burst();
+}
+function confirmWin(){
+  if(!pending)return;$('say').textContent=`恭喜 ${pending.n}！`;pending=null;
+  $('modal').classList.remove('on');spinning=false;P=remaining();draw();ui();
+}
+$('mOk').onclick=confirmWin;
+document.addEventListener('keydown',e=>{if($('modal').classList.contains('on')&&(e.key==='Enter'||e.key==='Escape')){e.preventDefault();confirmWin()}else if(e.code==='Space'&&e.target===document.body){e.preventDefault();spin()}});
+
+function ui(){
+  const i=curIdx(),pr=PRIZES[i];
+  if(!loaded){$('pn').textContent='讀取中…';$('amt').textContent='';$('meta').textContent='';$('go').textContent='請稍候'}
+  else if(i<0){$('pn').textContent='抽獎完畢';$('amt').textContent='';$('meta').innerHTML='感謝大家，新年快樂！';$('go').textContent='全部抽完了';$('say').textContent='恭喜所有得獎者！'}
+  else{const left=pr.c-won(pr).length;$('pn').textContent=pr.n;$('amt').textContent=money(pr.a);$('meta').innerHTML=`還有 <b>${left}</b> / ${pr.c} 個名額`;$('go').textContent=spinning?'抽獎中…':`抽 ${pr.n}`}
+  $('go').disabled=$('hub').disabled=spinning||i<0||!loaded;
+  $('ladder').innerHTML=PRIZES.slice().reverse().map(p=>{const w=won(p),cls=PRIZES[i]===p?'cur':(w.length>=p.c?'done':'');
+    return `<li class="${cls}"><span class="tag">${esc(p.n)}${money(p.a)?` <small>${money(p.a)}</small>`:''}</span><span class="cnt">${w.length} / ${p.c}</span><div class="who">${w.length?w.map(x=>`<span>${esc(x.n)}</span>`).join(''):'<em>尚未抽出</em>'}</div></li>`}).join('');
+}
+
+/* coins & confetti */
+const fx=$('fx'),fc=fx.getContext('2d');let parts=[],fxOn=false;
+function burst(){
+  if(reduce)return;const W=innerWidth,H=innerHeight;fx.width=W;fx.height=H;
+  const pc=['#ff3d8b','#41e2ff','#f6c343','#fff','#2e9d58'];
+  for(let i=0;i<200;i++){const coin=i%4===0;parts.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.42,vx:(Math.random()-.5)*17,vy:-Math.random()*19-6,r:coin?11+Math.random()*7:5+Math.random()*5,a:Math.random()*6,va:(Math.random()-.5)*.4,coin,col:pc[i%5],life:0})}
+  if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}
+}
+function coin(c,r,a){c.scale(Math.abs(Math.cos(a*1.5))+.15,1);c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fillStyle='#f6c343';c.fill();c.lineWidth=2;c.strokeStyle='#a8700c';c.stroke();c.fillStyle='#a8700c';c.fillRect(-r*.28,-r*.28,r*.56,r*.56)}
+function fxLoop(){
+  fc.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.y<fx.height+40&&p.life<280);
+  for(const p of parts){p.life++;p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;fc.save();fc.translate(p.x,p.y);fc.rotate(p.a);
+    if(p.coin)coin(fc,p.r,p.a);else{fc.fillStyle=p.col;fc.fillRect(-p.r,-p.r*.4,p.r*2,p.r*.8)}fc.restore()}
+  if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;fc.clearRect(0,0,fx.width,fx.height)}
+}
+/* ambient falling coins/confetti in background */
+const rn=$('rain'),rc=rn.getContext('2d');let drops=[];
+function rsz(){rn.width=innerWidth;rn.height=innerHeight;drops=Array.from({length:reduce?0:34},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,v:.4+Math.random()*.9,r:Math.random()<.35?7+Math.random()*5:3+Math.random()*3,a:Math.random()*6,coin:Math.random()<.35,col:['#ff3d8b','#41e2ff','#f6c343','#fff'][rnd(4)]}))}
+rsz();addEventListener('resize',rsz);
+(function rl(){rc.clearRect(0,0,rn.width,rn.height);for(const d of drops){d.y+=d.v;d.a+=.02;if(d.y>rn.height+20){d.y=-20;d.x=Math.random()*rn.width}rc.save();rc.globalAlpha=.55;rc.translate(d.x,d.y);rc.rotate(d.a);if(d.coin)coin(rc,d.r,d.a);else{rc.fillStyle=d.col;rc.fillRect(-d.r,-d.r*.4,d.r*2,d.r*.8)}rc.restore()}if(drops.length)requestAnimationFrame(rl)})();
+
+$('go').onclick=spin;$('hub').onclick=spin;
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=`音效：${sound?'開':'關'}`};
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+
+/* ---------- Google Sheets 連線 ---------- */
+const status=(t,err)=>{$('status').textContent=t;$('status').classList.toggle('err',!!err)};
+function apply(d){
+  const t=d.title||'仕新 2026 尾牙抽獎';$('title').textContent=t;document.title=t;
+  PEOPLE=(d.people||[]).map(p=>({n:String(p.n),g:+p.g}));
+  PRIZES=(d.prizes||[]).map(p=>({n:String(p.n),g:+p.g,c:Math.max(1,+p.c||1),a:+p.a||0}));SHOWAMT=d.showAmount!==false;
+  const local=winners.filter(w=>queue.some(q=>q.n===w.n));
+  winners=(d.winners||[]).map(w=>({n:String(w.n),p:String(w.p)}));
+  local.forEach(w=>{if(!winners.some(x=>x.n===w.n))winners.push(w)});
+  loaded=true;P=remaining();draw();ui();
+}
+async function load(){
+  if(!API_URL){apply(SAMPLE);status('目前顯示範例資料：還沒在 index.html 設定 API_URL。',true);return true}
+  status('讀取 Google Sheets 中…');
+  try{
+    const r=await fetch(API_URL,{cache:'no-store'});const d=await r.json();
+    if(!d.ok)throw new Error(d.error||'讀取失敗');
+    apply(d);const t=new Date();status(`已連線 Google Sheets・${PEOPLE.length} 人・更新於 ${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}`);return true;
+  }catch(e){status('讀不到 Google Sheets，請檢查網路後按「重新讀取」。',true);return false}
+}
+/* 得獎者寫回試算表；失敗會每 5 秒自動重試 */
+const queue=[];let sending=false,retry=null;
+async function flush(){
+  if(!API_URL){queue.length=0;return}
+  if(sending||!queue.length)return;sending=true;clearTimeout(retry);
+  const w=queue[0];
+  try{
+    const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'win',name:w.n,prize:w.p})});
+    const d=await r.json();if(!d.ok)throw new Error(d.error);
+    queue.shift();status(`已記錄到 Google Sheets：${w.p}・${w.n}`);
+  }catch(e){status(`⚠ ${w.n} 的得獎紀錄還沒寫進試算表，正在重試…（請勿關閉網頁）`,true);retry=setTimeout(()=>{sending=false;flush()},5000);return}
+  sending=false;if(queue.length)flush();
+}
+addEventListener('beforeunload',e=>{if(queue.length){e.preventDefault();e.returnValue=''}});
+$('reload').onclick=async()=>{
+  if(spinning)return;$('reload').disabled=true;$('reload').textContent='讀取中…';
+  if(queue.length)await flush();
+  const ok=await load();$('reload').disabled=false;$('reload').textContent=ok?'已更新 ✓':'重新讀取';
+  if(ok)$('say').textContent='名單更新好了！';setTimeout(()=>$('reload').textContent='重新讀取',1500);
+};
+load();
+ui();document.fonts&&document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
