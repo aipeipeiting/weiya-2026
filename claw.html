@@ -268,7 +268,7 @@ function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);
 /* 每位同仁的 3D 娃娃圖（dolls/ 資料夾）。名單上沒有圖的人，會自動畫一個平面娃娃 */
 const PHOTO={'庭如':'d1','竺軒':'d2','耀萱':'d3','筠婷':'d4','小嫻':'d5','亞築':'d6','景怡':'d7','冠璋老師':'d8','彥任老師':'d9'};
 const IMG={};
-for(const [n,f] of Object.entries(PHOTO)){const im=new Image();im.onload=()=>{IMG[n]=im;try{drawScene()}catch(e){}};im.src=`dolls/${f}.webp`}
+for(const [n,f] of Object.entries(PHOTO)){const im=new Image();im.onload=()=>{IMG[n]=im;try{drawScene()}catch(e){}};im.onerror=()=>{if(!im.dataset.alt){im.dataset.alt=1;im.src=`${f}.webp`}};im.src=`dolls/${f}.webp`}   // 圖放在 dolls 資料夾或最外層都可以
 /* 平面娃娃造型（沒有 3D 圖時使用） */
 const LOOKS={
  'julie':{hair:'long',hc:'#6e1c22',gl:null,out:'#2e9d58'},

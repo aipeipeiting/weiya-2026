@@ -207,7 +207,7 @@ const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),
 const PHOTO={'庭如':['d1','#5fb548'],'竺軒':['d2','#f08a1c'],'耀萱':['d3','#9a63e0'],'筠婷':['d4','#1fb0b8'],'小嫻':['d5','#4f73e8'],'亞築':['d6','#ef6f9c'],'景怡':['d7','#e2463f'],'冠璋老師':['d8','#2b3f9e'],'彥任老師':['d9','#8a8f99']};
 const PAL=['#e2463f','#f08a1c','#5fb548','#1fb0b8','#4f73e8','#9a63e0','#ef6f9c'];
 const IMG={};
-for(const [n,[f]] of Object.entries(PHOTO)){const im=new Image();im.onload=()=>{IMG[n]=im};im.src=`dolls/${f}.webp`}
+for(const [n,[f]] of Object.entries(PHOTO)){const im=new Image();im.onload=()=>{IMG[n]=im};im.onerror=()=>{if(!im.dataset.alt){im.dataset.alt=1;im.src=`${f}.webp`}};im.src=`dolls/${f}.webp`}   // 圖放在 dolls 資料夾或最外層都可以
 const colorOf=n=>PHOTO[n]?PHOTO[n][1]:PAL[hash(n)%PAL.length];
 
 /* ---------- 機台（邏輯座標 600 x 740） ---------- */
