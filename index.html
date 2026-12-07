@@ -18,9 +18,19 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;display:grid;place-items:center;color:var(--ink);font:16px/1.5 "Noto Sans TC",system-ui,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#24408f 0%,transparent 65%),radial-gradient(700px 500px at 100% 60%,#3d0f45 0%,transparent 60%),#070d24;padding:24px}
 .box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;max-width:900px;width:100%}
-img{height:min(60vh,420px);width:auto;filter:drop-shadow(0 20px 24px rgba(0,0,0,.55))}
+img{height:min(60vh,420px);width:auto;filter:drop-shadow(0 20px 24px rgba(0,0,0,.55));animation:bob 3.2s ease-in-out infinite}
+.box{position:relative;z-index:1}
+.decor{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.arch{position:absolute;bottom:18%;border:3px solid #41e2ff;border-bottom:0;border-radius:60px 60px 0 0;box-shadow:0 0 18px #41e2ff,inset 0 0 18px rgba(65,226,255,.5);opacity:.45}
+.a1{left:3%;width:22%;height:62%}.a2{right:3%;width:22%;height:62%}
+.floor{position:absolute;left:-10%;right:-10%;bottom:0;height:30%;background:radial-gradient(ellipse at 50% 0%,rgba(65,226,255,.22),transparent 60%),linear-gradient(180deg,#0b1636,#050a1c)}
+#rain{position:absolute;inset:0;width:100%;height:100%}
+h1{filter:drop-shadow(0 3px 0 #5e3300) drop-shadow(0 0 18px rgba(246,195,67,.35))}
+.drill{position:fixed;left:12px;bottom:12px;z-index:40;background:#ff3d5a;color:#fff;font-weight:900;font-size:14px;padding:6px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4)}.drill[hidden]{display:none}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+@media(prefers-reduced-motion:reduce){img{animation:none}}
 h1{margin:0 0 6px;font-size:clamp(30px,5vw,52px);line-height:1.1;font-weight:900;background:linear-gradient(180deg,#fff7d9,var(--gold) 55%,#d4900f);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
-p{margin:0 0 20px;color:var(--mute)}
+p{margin:0 0 20px;color:var(--mute)}p:empty{margin:0 0 20px}
 .list{display:grid;gap:14px}
 a.btn{display:flex;align-items:center;justify-content:center;min-height:72px;border-radius:18px;text-decoration:none;color:#fff;font-size:clamp(22px,3vw,30px);font-weight:900;background:linear-gradient(180deg,#ff6aa8,var(--pink) 60%,#c0145c);box-shadow:0 6px 0 #7d0b3b,0 0 24px rgba(255,61,139,.45)}
 a.btn:focus-visible{outline:3px solid #41e2ff;outline-offset:3px}
@@ -29,11 +39,13 @@ a.btn:focus-visible{outline:3px solid #41e2ff;outline-offset:3px}
 </style>
 </head>
 <body>
+<div class="decor" aria-hidden="true"><div class="floor"></div><div class="arch a1"></div><div class="arch a2"></div><canvas id="rain"></canvas></div>
+<div class="drill" id="drill" hidden>演練中</div>
 <div class="box">
   <img src="host.png" alt="主持人">
   <div>
     <h1>Team SXMC</h1>
-    <p id="msg">讀取場次中…</p>
+    <p id="msg"></p>
     <div class="list" id="list"></div>
   </div>
 </div>
@@ -47,13 +59,21 @@ else{
   const short=t=>{const i=t.lastIndexOf('・');return i>=0?t.slice(i+1):t};
   const show=(event,items)=>{
     const h=document.querySelector('h1');h.textContent=event||'Team SXMC';document.title=h.textContent;
-    msg.textContent='選擇要開始的抽獎（建議每一場各開一個分頁）';
+    msg.textContent='';
     list.replaceChildren(...items.map(it=>{const a=document.createElement('a');a.className='btn';a.href='gacha.html?s='+encodeURIComponent(it.s);a.textContent=short(it.title||it.s);return a}))};
   if(!API_URL){show('Team SXMC',[{s:'正職',title:'Team SXMC・關鍵神隊友抽獎'},{s:'PT',title:'Team SXMC・默契滿分神隊友抽獎'}])}
-  else fetch(API_URL,{cache:'no-store'}).then(r=>r.json()).then(d=>{if(!d.ok)throw 0;
+  else fetch(API_URL,{cache:'no-store'}).then(r=>r.json()).then(d=>{if(!d.ok)throw 0;document.getElementById('drill').hidden=!d.rehearsal;
       const items=d.sessionList&&d.sessionList.length?d.sessionList:(d.sessions||['']).map(s=>({s,title:s}));show(d.event,items)})
     .catch(()=>{msg.textContent='讀不到 Google Sheets，請檢查網路後重新整理。';msg.className='err'});
 }
+}
+{
+/* 背景慢慢飄落的金幣和彩帶 */
+const rn=document.getElementById('rain'),rc=rn.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let drops=[];
+function coin(c,r,a){c.scale(Math.abs(Math.cos(a*1.5))+.15,1);c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fillStyle='#f6c343';c.fill();c.lineWidth=2;c.strokeStyle='#a8700c';c.stroke();c.fillStyle='#a8700c';c.fillRect(-r*.28,-r*.28,r*.56,r*.56)}
+function rsz(){rn.width=innerWidth;rn.height=innerHeight;drops=Array.from({length:reduce?0:40},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,v:.5+Math.random(),r:Math.random()<.4?8+Math.random()*6:3+Math.random()*3,a:Math.random()*6,coin:Math.random()<.4,col:['#ff3d8b','#41e2ff','#f6c343','#fff'][Math.floor(Math.random()*4)]}))}
+rsz();addEventListener('resize',rsz);
+(function rl(){rc.clearRect(0,0,rn.width,rn.height);for(const d of drops){d.y+=d.v;d.a+=.02;if(d.y>rn.height+20){d.y=-20;d.x=Math.random()*rn.width}rc.save();rc.globalAlpha=.6;rc.translate(d.x,d.y);rc.rotate(d.a);if(d.coin)coin(rc,d.r,d.a);else{rc.fillStyle=d.col;rc.fillRect(-d.r,-d.r*.4,d.r*2,d.r*.8)}rc.restore()}if(drops.length)requestAnimationFrame(rl)})();
 }
 </script>
 </body>

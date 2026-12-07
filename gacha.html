@@ -78,6 +78,7 @@ h1{margin:0;font-size:clamp(22px,min(4.4vh,4vw),48px);line-height:1.05;font-weig
 .ok{background:var(--gold);color:#4a2500;font-size:20px;padding:0 34px;min-height:52px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 .status{font-size:13px;color:var(--mute);align-self:center;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.status.err{color:#ffb3c7;font-weight:700;white-space:normal}
+.drill{position:fixed;left:12px;bottom:12px;z-index:40;background:#ff3d5a;color:#fff;font-weight:900;font-size:14px;padding:6px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4);letter-spacing:.05em}.drill[hidden]{display:none}
 @keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
 @media(prefers-reduced-motion:reduce){.host img{animation:none}}
 @media(max-width:900px) and (min-aspect-ratio:1/1){.host{display:none}.stage{grid-template-columns:minmax(0,1fr) clamp(210px,30vw,300px)}}
@@ -140,6 +141,7 @@ h1{margin:0;font-size:clamp(22px,min(4.4vh,4vw),48px);line-height:1.05;font-weig
     </div>
   </div>
 </div>
+<div class="drill" id="drill" hidden title="試算表「設定」的演練模式有打勾：抽出的人不算數，重新整理就能再抽">演練中</div>
 <canvas id="fx"></canvas>
 
 <script>
@@ -160,7 +162,7 @@ const money=a=>SHOWAMT&&a>0?`NT$ ${Number(a).toLocaleString('en-US')}`:'';
 const remaining=()=>PEOPLE.filter(p=>!winners.some(w=>w.n===p.n));
 const won=p=>winners.filter(w=>w.p===p.n);
 const curIdx=()=>loaded?PRIZES.findIndex(p=>won(p).length<p.c&&remaining().some(x=>elig(x,p))):-1;
-const status=(t,err)=>{const el=$('status');if(!el)return;el.textContent=t;el.classList.toggle('err',!!err)};
+const status=(t,err)=>{const el=$('status');if(!el)return;el.textContent=err?t:'';el.classList.toggle('err',!!err)};   // 平常不顯示，只在出問題時顯示紅字
 const queue=[];let sending=false,retry=null;
 function applyData(d){
   if(d.mode&&d.mode!==MODE&&PAGE_FOR[d.mode]){location.replace(PAGE_FOR[d.mode]+location.search);return false}
@@ -168,6 +170,7 @@ function applyData(d){
   PEOPLE=(d.people||[]).map(p=>({n:String(p.n),g:+p.g||0}));
   PRIZES=(d.prizes||[]).map(p=>({n:String(p.n),g:+p.g||0,c:Math.max(1,+p.c||1),a:+p.a||0}));
   GROUPED=d.grouped!==false;SHOWAMT=d.showAmount!==false;
+  $('drill').hidden=!d.rehearsal;
   const local=winners.filter(w=>queue.some(q=>q.n===w.n));
   winners=(d.winners||[]).map(w=>({n:String(w.n),p:String(w.p)}));
   local.forEach(w=>{if(!winners.some(x=>x.n===w.n))winners.push(w)});
