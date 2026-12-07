@@ -22,8 +22,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;min
 button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 button:disabled{opacity:.45;cursor:not-allowed}
 .decor{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.arch{position:absolute;bottom:18%;border:3px solid var(--cyan);border-bottom:0;border-radius:60px 60px 0 0;box-shadow:0 0 18px var(--cyan),inset 0 0 18px rgba(65,226,255,.5);opacity:.5}
-.a1{left:3%;width:22%;height:62%}.a2{right:3%;width:22%;height:62%}
+.spot{position:absolute;left:50%;top:-20%;width:min(1300px,130vw);height:120%;transform:translateX(-50%);background:radial-gradient(ellipse 45% 60% at 50% 30%,rgba(255,226,150,.14),transparent 70%)}
+.pool{position:absolute;left:50%;bottom:6%;width:min(1100px,95vw);height:130px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(246,195,67,.24),rgba(255,61,139,.08) 45%,transparent 70%);filter:blur(4px)}
 .floor{position:absolute;left:-10%;right:-10%;bottom:0;height:30%;background:radial-gradient(ellipse at 50% 0%,rgba(65,226,255,.22),transparent 60%),linear-gradient(180deg,#0b1636,#050a1c)}
 /* 一個畫面放滿：橫向螢幕（投影、筆電）不捲動，扭蛋機吃掉剩下的所有空間 */
 html,body{height:100%}
@@ -78,7 +78,8 @@ h1{margin:0;font-size:clamp(22px,min(4.4vh,4vw),48px);line-height:1.05;font-weig
 .ok{background:var(--gold);color:#4a2500;font-size:20px;padding:0 34px;min-height:52px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 .status{font-size:13px;color:var(--mute);align-self:center;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.status.err{color:#ffb3c7;font-weight:700;white-space:normal}
-.drill{position:fixed;left:12px;bottom:12px;z-index:40;background:#ff3d5a;color:#fff;font-weight:900;font-size:14px;padding:6px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4);letter-spacing:.05em}.drill[hidden]{display:none}
+.drillbox{position:fixed;left:12px;bottom:12px;z-index:40;display:flex;gap:8px;align-items:center}.drillbox[hidden]{display:none}.redo{min-height:34px;padding:0 14px;font-size:14px;font-weight:900;background:#fff;color:#c0143c;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4)}.redo:disabled{opacity:.5}
+.drill{background:#ff3d5a;color:#fff;font-weight:900;font-size:14px;padding:6px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4);letter-spacing:.05em}.drill[hidden]{display:none}
 @keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
 @media(prefers-reduced-motion:reduce){.host img{animation:none}}
 @media(max-width:900px) and (min-aspect-ratio:1/1){.host{display:none}.stage{grid-template-columns:minmax(0,1fr) clamp(210px,30vw,300px)}}
@@ -95,7 +96,7 @@ h1{margin:0;font-size:clamp(22px,min(4.4vh,4vw),48px);line-height:1.05;font-weig
 </style>
 </head>
 <body>
-<div class="decor" aria-hidden="true"><div class="floor"></div><div class="arch a1"></div><div class="arch a2"></div></div>
+<div class="decor" aria-hidden="true"><div class="floor"></div><div class="spot"></div><div class="pool"></div></div>
 
 <header class="top">
   <h1 id="title">仕新 2026 尾牙抽獎</h1>
@@ -141,7 +142,7 @@ h1{margin:0;font-size:clamp(22px,min(4.4vh,4vw),48px);line-height:1.05;font-weig
     </div>
   </div>
 </div>
-<div class="drill" id="drill" hidden title="試算表「設定」的演練模式有打勾：抽出的人不算數，重新整理就能再抽">演練中</div>
+<div class="drillbox" id="drill" hidden><span class="drill" title="試算表「設定」的演練模式有打勾：抽出的人不算數">演練中</span><button class="redo" id="redo" type="button">清除重來</button></div>
 <canvas id="fx"></canvas>
 
 <script>
@@ -153,9 +154,13 @@ const MODE='扭蛋機';
 const PARAMS=new URLSearchParams(location.search),SESSION=PARAMS.get('s')||PARAMS.get('場次')||'';
 const PAGE_FOR={'扭蛋機':'gacha.html','娃娃機':'claw.html'};
 /* 沒有設定 API_URL 時使用的範例資料（方便先看畫面） */
-const SAMPLE={ok:true,title:'仕新 2026 尾牙抽獎・正職與老師場',mode:MODE,grouped:true,showAmount:true,
-  people:[['庭如',1],['竺軒',2],['耀萱',2],['冠璋老師',3],['彥任老師',3]].map(([n,g])=>({n,g})),
-  prizes:[{n:'歡樂獎',g:3,c:2,a:1000},{n:'二獎',g:2,c:2,a:3000},{n:'特獎',g:1,c:1,a:10000}],winners:[]};
+const SAMPLE=MODE==='娃娃機'
+ ?{ok:true,title:'Team SXMC・默契滿分神隊友抽獎',mode:MODE,grouped:true,showAmount:true,rehearsal:true,
+   people:[['筠婷',1],['小嫻',2],['亞築',2],['景怡',2]].map(([n,g])=>({n,g})),
+   prizes:[{n:'喜氣羊羊獎',g:2,c:3,a:2000},{n:'好運羊溢獎',g:1,c:1,a:3000}],winners:[]}
+ :{ok:true,title:'仕新 2026 尾牙抽獎・Team SXMC・關鍵神隊友抽獎',mode:MODE,grouped:true,showAmount:true,rehearsal:true,
+   people:[['庭如',2],['竺軒',3],['耀萱',4],['冠璋老師',1],['彥任老師',4]].map(([n,g])=>({n,g})),
+   prizes:[{n:'三獎',g:4,c:2,a:3000},{n:'二獎',g:3,c:1,a:6000},{n:'一獎',g:2,c:1,a:8000},{n:'特獎',g:1,c:1,a:10000}],winners:[]};
 let PEOPLE=[],PRIZES=[],winners=[],GROUPED=true,SHOWAMT=true,loaded=false,sound=true,busy=false;
 const elig=(p,pr)=>!GROUPED||!pr.g||p.g===pr.g;          // 組別 0（全部／留空）或「分組抽獎：否」＝誰都可以
 const money=a=>SHOWAMT&&a>0?`NT$ ${Number(a).toLocaleString('en-US')}`:'';
@@ -177,7 +182,7 @@ function applyData(d){
   loaded=true;return true;
 }
 async function load(){
-  if(!API_URL){applyData(SAMPLE);afterLoad();status('目前是範例資料：config.js 還沒設定網址',true);return true}
+  if(!API_URL){applyData(SAMPLE);afterLoad();return true}   // 沒設定網址時用範例資料（示範用）
   status('讀取 Google Sheets 中…');
   try{
     const r=await fetch(API_URL+'?s='+encodeURIComponent(SESSION),{cache:'no-store'});const d=await r.json();
@@ -415,6 +420,8 @@ $('go').onclick=turn;$('crank').onclick=turn;
 $('sound').onclick=()=>{sound=!sound;$('sound').textContent=`音效：${sound?'開':'關'}`};
 $('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 $('reload').onclick=reloadData;
+/* 演練模式才看得到：清掉這次演練抽出的人，全部重來 */
+$('redo').onclick=async()=>{if(busy)return;const b=$('redo');b.disabled=true;if(queue.length)await flush();winners=[];await load();b.disabled=false;$('say').textContent='重新開始！大家準備好了嗎？'};
 function afterLoad(){out=null;makeBalls();ui();if(curIdx()>=0)$('say').textContent=`現在抽${PRIZES[curIdx()].n}！`}
 ui();load();
 }
