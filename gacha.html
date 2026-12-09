@@ -78,8 +78,8 @@ h1{margin:0;font-size:clamp(22px,min(4.4vh,4vw),48px);line-height:1.05;font-weig
 .ok{background:var(--gold);color:#4a2500;font-size:20px;padding:0 34px;min-height:52px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 .status{font-size:13px;color:var(--mute);align-self:center;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.status.err{color:#ffb3c7;font-weight:700;white-space:normal}
-.drillbox{position:fixed;left:12px;bottom:12px;z-index:40;display:flex;gap:8px;align-items:center}.drillbox[hidden]{display:none}.redo{min-height:34px;padding:0 14px;font-size:14px;font-weight:900;background:#fff;color:#c0143c;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4)}.redo:disabled{opacity:.5}
-.drill{background:#ff3d5a;color:#fff;font-weight:900;font-size:14px;padding:6px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4);letter-spacing:.05em}.drill[hidden]{display:none}
+.drillbox{display:flex;gap:8px;align-items:center}.drillbox[hidden]{display:none}.tools .redo{min-height:40px;padding:0 14px;font-size:14px;font-weight:900;background:#fff;color:#c0143c;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4)}.redo:disabled{opacity:.5}
+.drill{background:#ff3d5a;color:#fff;font-weight:900;font-size:14px;padding:6px 12px;border-radius:999px;;letter-spacing:.05em}.drill[hidden]{display:none}
 @keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
 @media(prefers-reduced-motion:reduce){.host img{animation:none}}
 @media(max-width:900px) and (min-aspect-ratio:1/1){.host{display:none}.stage{grid-template-columns:minmax(0,1fr) clamp(210px,30vw,300px)}}
@@ -101,6 +101,7 @@ h1{margin:0;font-size:clamp(22px,min(4.4vh,4vw),48px);line-height:1.05;font-weig
 <header class="top">
   <h1 id="title">仕新 2026 尾牙抽獎</h1>
   <div class="tools">
+    <div class="drillbox" id="drill" hidden><span class="drill" title="試算表「設定」的演練模式有打勾：抽出的人不算數">演練中</span><button class="redo" id="redo" type="button">清除重來</button></div>
     <span class="status" id="status"></span>
     <button class="ghost" id="reload" type="button">重新讀取</button>
     <button class="ghost" id="sound" type="button">音效：開</button>
@@ -142,7 +143,6 @@ h1{margin:0;font-size:clamp(22px,min(4.4vh,4vw),48px);line-height:1.05;font-weig
     </div>
   </div>
 </div>
-<div class="drillbox" id="drill" hidden><span class="drill" title="試算表「設定」的演練模式有打勾：抽出的人不算數">演練中</span><button class="redo" id="redo" type="button">清除重來</button></div>
 <canvas id="fx"></canvas>
 
 <script>
