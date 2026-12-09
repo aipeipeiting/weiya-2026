@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Team SXMC</title>
 <script src="config.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: backstage launcher for the host, simple and big
    IDEA: the stage entrance — pick which round to start
@@ -36,11 +36,90 @@ a.btn{display:flex;align-items:center;justify-content:center;min-height:72px;bor
 a.btn:focus-visible{outline:3px solid #41e2ff;outline-offset:3px}
 .err{color:#ffb3c7;font-weight:700}
 @media(max-width:600px){.box{grid-template-columns:minmax(0,1fr);text-align:center}img{height:180px;justify-self:center}}
+/* ===== 2027 尾牙主題：深紅 × 金（與簡報一致） ===== */
+:root{--ink:#fff3df;--mute:rgba(255,236,200,.72);--gold:#f6d98c;--gold3:#d4a24c;--pink:#f0c869;--cyan:#f6d98c;--line:rgba(246,217,140,.45);
+  --serif:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif}
+body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  background:radial-gradient(ellipse 70% 60% at 50% 42%,rgba(255,120,60,.25),transparent 70%),
+             radial-gradient(ellipse 120% 100% at 50% 40%,#a8121c 0%,#7e0a13 45%,#3e0307 100%)}
+body::before{content:"";position:fixed;inset:0;opacity:.07;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M0 36h12V12h36v36H24V24h12v12' fill='none' stroke='%23f6d98c' stroke-width='2'/%3E%3Cpath d='M36 72V60h24V24h12' fill='none' stroke='%23f6d98c' stroke-width='2'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 85% 80% at 50% 50%,transparent 55%,rgba(20,0,2,.6) 100%)}
+.floor,.pool{display:none}
+.spot{background:radial-gradient(ellipse 45% 60% at 50% 30%,rgba(255,222,150,.16),transparent 70%)}
+.gframe{position:fixed;inset:14px;border:1.5px solid rgba(246,217,140,.55);pointer-events:none;z-index:2}
+.gframe::before{content:"";position:absolute;inset:8px;border:1px solid rgba(246,217,140,.22)}
+.gframe svg{position:absolute;width:80px;height:80px}
+.gframe .tl{left:-5px;top:-5px}.gframe .tr{right:-5px;top:-5px;transform:scaleX(-1)}.gframe .bl{left:-5px;bottom:-5px;transform:scaleY(-1)}.gframe .br{right:-5px;bottom:-5px;transform:scale(-1,-1)}
+.lan{position:fixed;top:0;z-index:1;transform-origin:50% 0;animation:sway 5.5s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 0 24px rgba(255,90,40,.6))}
+@keyframes sway{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+.top{padding-top:clamp(18px,3vh,34px);padding-left:max(3.5vw,40px);padding-right:max(3.5vw,40px)}
+h1{font-family:var(--serif);font-weight:900;letter-spacing:.08em;
+  background:linear-gradient(178deg,#fff6d6 0%,#f6d98c 30%,#d4a24c 55%,#f9e4a6 75%,#a8742a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(50,0,0,.5)) drop-shadow(0 0 22px rgba(255,190,90,.3))}
+.ghost{background:rgba(60,0,6,.35);border:1px solid rgba(246,217,140,.5);color:var(--gold);border-radius:999px}
+.ghost:hover{background:rgba(246,217,140,.15)}
+button:focus-visible{outline-color:#fff2c4}
+.stage{padding-left:max(3.5vw,40px);padding-right:max(3.5vw,40px);padding-bottom:clamp(18px,3vh,34px)}
+.host::after{background:radial-gradient(ellipse,rgba(255,214,130,.55),transparent 70%)}
+.host::before{content:"";position:absolute;left:50%;bottom:20%;width:150%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,222,150,.45),rgba(255,170,70,.12) 40%,transparent 68%);z-index:-1}
+.bubble{background:#fff6e2;color:#7a0a10;border:2px solid #e8b95a;box-shadow:0 6px 18px rgba(40,0,0,.4)}
+.bubble::after{background:#fff6e2;border-right:2px solid #e8b95a;border-bottom:2px solid #e8b95a}
+/* machine */
+.machine{background:linear-gradient(180deg,#e3262a,#a80f16 60%,#6b050b);border-radius:26px 26px 16px 16px;
+  box-shadow:0 0 0 5px #e8b95a inset,0 0 0 7px rgba(255,240,200,.35) inset,0 0 50px rgba(255,170,70,.35),0 30px 50px rgba(30,0,0,.6)}
+.marquee{background:linear-gradient(180deg,#5a050b,#2a0104);border:3px solid #e8b95a}
+.marquee b{font-family:var(--serif);font-weight:900;letter-spacing:.2em;color:transparent;
+  background:linear-gradient(180deg,#fff6d6,#f0c869 55%,#c8913a);-webkit-background-clip:text;background-clip:text;text-shadow:none;
+  filter:drop-shadow(0 0 10px rgba(255,200,100,.6))}
+.bulbs{background:radial-gradient(circle,#ffe7a0 0 3px,transparent 4px) 0 0/22px 22px}
+.glass{border-color:#e8b95a;background:#2a0205}
+.slot{background:#2a0104;border-color:#e8b95a;color:var(--gold)}
+.big{color:#7a0a10;background:radial-gradient(circle at 35% 30%,#fff4cf,#f0c869 45%,#b88330);border-color:#fff6d6;box-shadow:0 6px 0 #6b3d10,0 0 22px rgba(255,200,100,.6)}
+/* panel */
+.card{background:linear-gradient(180deg,rgba(60,0,6,.62),rgba(40,0,4,.5));border:1.5px solid rgba(246,217,140,.5);border-radius:8px;
+  box-shadow:inset 0 0 0 6px rgba(0,0,0,.06),inset 0 0 0 7px rgba(246,217,140,.16),0 20px 40px rgba(20,0,0,.35)}
+.now small{color:var(--mute);letter-spacing:.4em}
+.pn{font-family:var(--serif);font-weight:900;letter-spacing:.12em;color:transparent;text-shadow:none;
+  background:linear-gradient(178deg,#fff6d6,#f6d98c 35%,#d4a24c 60%,#f9e4a6 80%,#a8742a);-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 3px 0 rgba(50,0,0,.5))}
+.amt{color:#fff3df;font-family:var(--serif)}
+.meta b{color:var(--gold)}
+.go{border-radius:999px;color:#5a050b;letter-spacing:.15em;background:linear-gradient(180deg,#fff2c4,#f0c869 45%,#c8913a);
+  box-shadow:0 6px 0 #7d4f16,0 12px 24px rgba(0,0,0,.35),0 0 30px rgba(255,200,100,.35)}
+.go:not(:disabled):active{box-shadow:0 2px 0 #7d4f16}
+.ladder li{background:rgba(255,235,200,.05);border-radius:6px}
+.ladder li.cur{border-color:#f0c869;background:rgba(246,217,140,.14)}
+.tag{font-family:var(--serif);letter-spacing:.06em}
+.who span{background:rgba(246,217,140,.18);color:#fff3df;border:1px solid rgba(246,217,140,.4)}
+/* winner */
+.modal{background:rgba(30,0,3,.7)}
+.mbox{background:radial-gradient(circle at 50% 0%,#c3161f,#7e0a13 55%,#4a0409);border:2px solid #f0c869;border-radius:10px;
+  box-shadow:inset 0 0 0 8px rgba(0,0,0,.1),inset 0 0 0 9px rgba(246,217,140,.4),0 0 80px rgba(255,200,100,.45)}
+.mprize{color:var(--gold);font-family:var(--serif);letter-spacing:.15em}
+.mamt{font-family:var(--serif);color:#fff3df}
+.mname{font-family:var(--serif);letter-spacing:.1em;color:transparent;text-shadow:none;
+  background:linear-gradient(178deg,#fff6d6,#f6d98c 35%,#d4a24c 60%,#f9e4a6 80%,#a8742a);-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 4px 0 rgba(50,0,0,.5)) drop-shadow(0 0 26px rgba(255,200,100,.5))}
+.ok{border-radius:999px;color:#5a050b;background:linear-gradient(180deg,#fff2c4,#f0c869 45%,#c8913a);box-shadow:0 6px 0 #7d4f16}
+
+.box{z-index:3}
+h1{font-size:clamp(40px,6vw,72px)}
+a.btn{font-family:var(--serif);letter-spacing:.12em;border-radius:999px;color:#5a050b;background:linear-gradient(180deg,#fff2c4,#f0c869 45%,#c8913a);
+  box-shadow:0 6px 0 #7d4f16,0 12px 24px rgba(0,0,0,.35),0 0 30px rgba(255,200,100,.35)}
+a.btn:focus-visible{outline-color:#fff2c4}
+img{filter:drop-shadow(0 20px 24px rgba(40,0,0,.55))}
+p{color:var(--mute)}.err{color:#ffd0c0}
+.drill{background:#fff3df;color:#a50d14;left:30px;bottom:30px}
+
+.lan{position:fixed;top:0}
 </style>
 </head>
 <body>
+<div class="gframe" aria-hidden="true"><svg viewBox="0 0 120 120" class="tl"><path d="M6 114V6h108" fill="none" stroke="#f6d98c" stroke-width="4"/><path d="M30 70V30h40v26H44V44h12" fill="none" stroke="#f6d98c" stroke-width="4"/><circle cx="6" cy="6" r="7" fill="#f6d98c"/></svg><svg viewBox="0 0 120 120" class="tr"><path d="M6 114V6h108" fill="none" stroke="#f6d98c" stroke-width="4"/><path d="M30 70V30h40v26H44V44h12" fill="none" stroke="#f6d98c" stroke-width="4"/><circle cx="6" cy="6" r="7" fill="#f6d98c"/></svg><svg viewBox="0 0 120 120" class="bl"><path d="M6 114V6h108" fill="none" stroke="#f6d98c" stroke-width="4"/><path d="M30 70V30h40v26H44V44h12" fill="none" stroke="#f6d98c" stroke-width="4"/><circle cx="6" cy="6" r="7" fill="#f6d98c"/></svg><svg viewBox="0 0 120 120" class="br"><path d="M6 114V6h108" fill="none" stroke="#f6d98c" stroke-width="4"/><path d="M30 70V30h40v26H44V44h12" fill="none" stroke="#f6d98c" stroke-width="4"/><circle cx="6" cy="6" r="7" fill="#f6d98c"/></svg></div><svg class="lan" style="left:8%;width:70px;animation-delay:0s" viewBox="0 -40 160 310" aria-hidden="true"><defs><radialGradient id="lg0" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".35" stop-color="#e8261f"/><stop offset=".8" stop-color="#a50d14"/><stop offset="1" stop-color="#6e050b"/></radialGradient></defs><line x1="80" y1="-40" x2="80" y2="34" stroke="#e8c070" stroke-width="3"/><rect x="48" y="30" width="64" height="18" rx="5" fill="#f0c869"/><ellipse cx="80" cy="124" rx="74" ry="80" fill="url(#lg0)"/><ellipse cx="80" cy="124" rx="44" ry="80" fill="none" stroke="#5a0208" stroke-opacity=".35" stroke-width="3"/><text x="80" y="146" text-anchor="middle" font-family="Noto Serif TC,Noto Serif CJK TC,serif" font-weight="900" font-size="60" fill="#f6d98c">福</text><rect x="48" y="198" width="64" height="18" rx="5" fill="#f0c869"/><g stroke="#e8b04a" stroke-width="2.5"><line x1="74" y1="216" x2="72" y2="266"/><line x1="80" y1="216" x2="80" y2="268"/><line x1="86" y1="216" x2="88" y2="266"/></g></svg><svg class="lan" style="left:16%;width:50px;animation-delay:0.8s" viewBox="0 0 160 270" aria-hidden="true"><defs><radialGradient id="lg0.8" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".35" stop-color="#e8261f"/><stop offset=".8" stop-color="#a50d14"/><stop offset="1" stop-color="#6e050b"/></radialGradient></defs><line x1="80" y1="0" x2="80" y2="34" stroke="#e8c070" stroke-width="3"/><rect x="48" y="30" width="64" height="18" rx="5" fill="#f0c869"/><ellipse cx="80" cy="124" rx="74" ry="80" fill="url(#lg0.8)"/><ellipse cx="80" cy="124" rx="44" ry="80" fill="none" stroke="#5a0208" stroke-opacity=".35" stroke-width="3"/><text x="80" y="146" text-anchor="middle" font-family="Noto Serif TC,Noto Serif CJK TC,serif" font-weight="900" font-size="60" fill="#f6d98c">福</text><rect x="48" y="198" width="64" height="18" rx="5" fill="#f0c869"/><g stroke="#e8b04a" stroke-width="2.5"><line x1="74" y1="216" x2="72" y2="266"/><line x1="80" y1="216" x2="80" y2="268"/><line x1="86" y1="216" x2="88" y2="266"/></g></svg><svg class="lan" style="left:86%;width:64px;animation-delay:0.4s" viewBox="0 -20 160 290" aria-hidden="true"><defs><radialGradient id="lg0.4" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".35" stop-color="#e8261f"/><stop offset=".8" stop-color="#a50d14"/><stop offset="1" stop-color="#6e050b"/></radialGradient></defs><line x1="80" y1="-20" x2="80" y2="34" stroke="#e8c070" stroke-width="3"/><rect x="48" y="30" width="64" height="18" rx="5" fill="#f0c869"/><ellipse cx="80" cy="124" rx="74" ry="80" fill="url(#lg0.4)"/><ellipse cx="80" cy="124" rx="44" ry="80" fill="none" stroke="#5a0208" stroke-opacity=".35" stroke-width="3"/><text x="80" y="146" text-anchor="middle" font-family="Noto Serif TC,Noto Serif CJK TC,serif" font-weight="900" font-size="60" fill="#f6d98c">福</text><rect x="48" y="198" width="64" height="18" rx="5" fill="#f0c869"/><g stroke="#e8b04a" stroke-width="2.5"><line x1="74" y1="216" x2="72" y2="266"/><line x1="80" y1="216" x2="80" y2="268"/><line x1="86" y1="216" x2="88" y2="266"/></g></svg>
 <div class="decor" aria-hidden="true"><div class="floor"></div><div class="spot"></div><div class="pool"></div><canvas id="rain"></canvas></div>
-<div class="drill" id="drill" hidden>演練中</div>
+<div class="drill" id="drill" hidden>測試中</div>
 <div class="box">
   <img src="host.png" alt="主持人">
   <div>
